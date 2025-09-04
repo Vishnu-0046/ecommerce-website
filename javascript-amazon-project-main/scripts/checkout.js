@@ -1,4 +1,4 @@
-import { cart,removeFromCart } from "../data/cart.js";
+import { cart,removeFromCart,updateDeliveryOption } from "../data/cart.js";
 import { products } from "../data/products.js";
 import { formatCurrency } from "./utils/money.js";
 import {hello} from 'https://unpkg.com/supersimpledev@1.0.1/hello.esm.js';
@@ -85,7 +85,9 @@ deliveryOptions.forEach((deliveryOption)=>{
   ?'FREE'
   : `${formatCurrency(deliveryOption.priceCents)} `;
 const isChecked= deliveryOption.id===CartItem.deliveryOptionId;
-html+=`<div class="delivery-option">
+html+=`<div class="delivery-option js-delivery-option"
+data-product-id="${matchingProduct.id}"
+data-delivery-option-id="${deliveryOption.id}">
                   <input type="radio"
                   ${isChecked ? 'checked' : ''}
                     class="delivery-option-input"
@@ -105,11 +107,6 @@ html+=`<div class="delivery-option">
 return html;
 
 }
-
-
-
-
-
 document.querySelector('.js-order-summary').innerHTML=cartSummaryHtml;
 console.log(cartSummaryHtml);
 document.querySelectorAll('.js-delete-link').forEach((link)=>{
@@ -121,4 +118,11 @@ link.addEventListener('click',()=>{
   const container=document.querySelector(`.js-cart-item-container-${productId}`);
   container.remove();
 });
+});
+document.querySelectorAll('.js-delivery-option').forEach((element)=>{
+  element.addEventListener('click',()=>{
+  const {productId,deliveryOptionId}=element.dataset;
+
+updateDeliveryOption(productId,deliveryOptionId);
+  })
 });
