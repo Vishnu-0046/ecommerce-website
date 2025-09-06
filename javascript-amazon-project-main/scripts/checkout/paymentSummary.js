@@ -11,8 +11,8 @@ cart.forEach((CartItem)=>{
   const deliveryOption= getDeliveryOption(CartItem.deliveryOptionId);
  shippingPriceCents+=deliveryOption.priceCents;
 });
-console.log(productPriceCents);
-console.log(shippingPriceCents);
+//console.log(productPriceCents);
+//console.log(shippingPriceCents);
 
 const totalBeforeTaxCents=productPriceCents+shippingPriceCents;
 const taxCents=totalBeforeTaxCents*0.1;

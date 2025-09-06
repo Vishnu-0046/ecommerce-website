@@ -19,7 +19,7 @@ cart.forEach((CartItem)=>{
   const deliveryDate=today.add(deliveryOption.deliveryDays,'days');
   const dateString=deliveryDate.format('dddd, MMMM D'
   );
-  console.log(matchingProduct);
+  //console.log(matchingProduct);
   cartSummaryHtml+=`
   <div class="cart-item-container 
   js-cart-item-container
@@ -99,13 +99,13 @@ return html;
 
 }
 document.querySelector('.js-order-summary').innerHTML=cartSummaryHtml;
-console.log(cartSummaryHtml);
+//console.log(cartSummaryHtml);
 document.querySelectorAll('.js-delete-link').forEach((link)=>{
 link.addEventListener('click',()=>{
   const productId=link.dataset.productId;
-  console.log(productId);
+  //console.log(productId);
   removeFromCart(productId);
-  console.log(cart);
+  //console.log(cart);
   const container=document.querySelector(`.js-cart-item-container-${productId}`);
   container.remove();
 
